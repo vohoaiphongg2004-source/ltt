@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng Trưởng Thành</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Be Vietnam Pro', sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top,
+        #e0fbff 0%,
+        #7dd3fc 40%,
+        #38bdf8 75%,
+        #1e3a8a 130%);
+    color:white;
+    overflow-x:hidden;
+}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    font-size:26px;
+    z-index:99999;
+    cursor:pointer;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    z-index:99998;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:260px;
+    height:100%;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:20px;
+    z-index:99999;
+}
+
+.sidebar.open{left:0;}
+.overlay.show{display:block;}
+
+.profile{
+    text-align:center;
+    margin-top:40px;
+}
+
+.profile img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid white;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:60px 16px;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+}
+
+.page.active{
+    display:flex;
+}
+
+.hero h1{
+    font-size:clamp(26px,6vw,46px);
+}
+
+.glass{
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    border-radius:16px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.25);
+}
+
+.carousel{
+    width:100%;
+    overflow:hidden;
+}
+
+.track{
+    display:flex;
+    animation:scroll 16s linear infinite;
+}
+
+.slide{
+    width:240px;
+    height:320px;
+    margin-right:12px;
+    border-radius:16px;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:rgba(0,0,0,0.2);
+}
+
+@keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+.message{
+    max-width:720px;
+    text-align:left;
+    line-height:1.9;
+    white-space:pre-line;
+    font-size:16px;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    color:#ff6b9d;
+    animation:floatUp 6s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.preview{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    padding:20px;
+}
+
+.preview img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+
+    <div class="profile">
+        <img src="avt.jpg">
+        <h3></h3>
+    </div>
+
+    <p onclick="goPage('home')">🏠 Trang chủ</p>
+    <p onclick="goPage('info')">👤 Thông tin cá nhân</p>
+    <p onclick="goPage('memory')">📸 Kỷ niệm</p>
+    <p onclick="goPage('wish')">🌠 Mong ước</p>
+    <p onclick="goPage('end')">💌 Lời kết</p>
+
+</div>
+
+<section id="home" class="page active">
+<img src="avt.jpg" style="width:160px;height:160px;border-radius:50%;object-fit:cover;">
+
+    <div class="hero">
+        <h1 style="color: rgb(55, 182, 74);">Chúc Mừng Lễ Trưởng Thành 🎓</h1>
+        <p>Một hành trình mới bắt đầu</p>
+    </div>
+
+    <h2>Khoảnh khắc kỷ niệm</h2>
+
+    <div class="carousel">
+        <div class="track">
+            <div class="slide glass"><img src="anh3.jpg"></div>
+            <div class="slide glass"><img src="anh4.jpg"></div>
+            <div class="slide glass"><img src="anh1.jpg"></div>
+            <div class="slide glass"><img src="anh2.jpg"></div>
+
+            <div class="slide glass"><img src="anh3.jpg"></div>
+            <div class="slide glass"><img src="anh4.jpg"></div>
+            <div class="slide glass"><img src="anh1.jpg"></div>
+            <div class="slide glass"><img src="anh2.jpg"></div>
+        </div>
+    </div>
+
+    <div class="glass" onclick= "openLetter()" style="cursor:pointer;">
+        💌 Đọc thư
+    </div>
+
+    <div class="message" id="message"></div>
+
+    
+
+</section>
+
+<section id="info" class="page">
+
+<h2>👤 Thông tin cá nhân</h2>
+
+<div class="glass" style="width:100%;max-width:500px;text-align:left;">
+    <p>📌 <b>Họ tên:</b> Nguyễn Thị Ngọc Nhân</p>
+    <p>🎂 <b>Ngày sinh:</b> 27/07/2008</p>
+    <p>📍 <b>Quê quán:</b> Việt Nam</p>
+    <p>❤️ <b>Sở thích:</b> Nghe nhạc, Chụp ảnh, Du lịch, Đọc sách</p>
+    <p>🌟 <b>Mục tiêu:</b> Thành công & Hạnh phúc</p>
+</div>
+
+</section>
+
+<section id="memory" class="page">
+
+<h2>📸 Kỷ niệm</h2>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;width:100%;">
+    <img src="anh1.jpg" class="zoom" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+    <img src="anh2.jpg" class="zoom" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+    <img src="anh3.jpg" class="zoom" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+    <img src="anh4.jpg" class="zoom" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+</div>
+
+</section>
+
+<section id="wish" class="page">
+
+<h2>🌠 Mong ước</h2>
+
+<div class="glass" style="text-align:left;max-width:600px;">
+    <p>✨ Mong bình an</p>
+    <p>✨ Mong hạnh phúc</p>
+    <p>✨ Mong thành công</p>
+    <p>✨ Mong luôn vui vẻ</p>
+</div>
+
+</section>
+
+<section id="end" class="page">
+
+<h2>💌 Lời kết</h2>
+
+<div class="glass" style="max-width:600px;text-align:left;line-height:1.8;">
+    <p>Trưởng thành là hành trình dài.</p>
+    <p>Hãy luôn tin vào bản thân.</p>
+    <p style="margin-top:10px;">❤️ Chúc em luôn hạnh phúc!</p>
+</div>
+
+</section>
+
+
+<div class="preview" id="preview" onclick="this.style.display='none'">
+    <img id="previewImg">
+</div>
+
+<script>
+
+
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+
+function goPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    toggleMenu();
+}
+
+const letter = [
+`- Hôm nay là một ngày rất đặc biệt.`,
+`- Không phải vì nó hoàn hảo,
+mà vì nó đánh dấu một hành trình mới của em.`,
+`- Tuổi trưởng thành không chỉ là thêm một con số,mà là bắt đầu học cách tự đứng vững,
+tự chọn con đường cho chính mình.`,
+`- Sẽ có những ngày em thấy mệt,
+sẽ có những lúc em muốn dừng lại,
+nhưng hãy nhớ rằng em đã đi xa hơn em nghĩ rất nhiều rồi.`,
+`- Anh không chúc em cuộc sống không khó khăn,
+chỉ mong em đủ mạnh mẽ để đi qua tất cả.`,
+`- Và quan trọng nhất…
+hãy luôn giữ lại sự tử tế và nụ cười của mình.`,
+`- Chúc em trưởng thành nhưng không mất đi sự trong trẻo.`,
+`- Chúc em bình an, hạnh phúc và luôn có người bên cạnh yêu thương em. ❤️`,
+`----------PHONG----------`
+
+];
+
+let i=0;
+
+function openLetter(){
+    const el = document.getElementById("message");
+    el.textContent="";
+    function type(){
+        if(i>=letter.length) return;
+        let txt=letter[i],j=0;
+        el.textContent+="\n";
+        let run=setInterval(()=>{
+            el.textContent+=txt[j++];
+            if(j>=txt.length){
+                clearInterval(run);
+                i++;
+                setTimeout(type,400);
+            }
+        },20);
+    }
+    type();
+}
+
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},600);
+
+document.querySelectorAll(".zoom").forEach(img=>{
+    img.onclick=()=>{
+        document.getElementById("preview").style.display="flex";
+        document.getElementById("previewImg").src=img.src;
+    }
+});
+
+</script>
+
+</body>
+</html>
